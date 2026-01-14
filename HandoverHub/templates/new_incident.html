@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+{% set title = "New Incident • HandoverHub" %}
+
+{% block content %}
+  <!-- Centered incident form -->
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card shadow-soft">
+        <div class="card-body p-4">
+          <h1 class="h4 mb-1">Log an incident</h1>
+          <div class="text-muted mb-4">
+            Capture what happened with enough detail for follow-up.
+          </div>
+
+          <!-- Incident form -->
+          <form method="post" class="vstack gap-3">
+            <!-- Incident title -->
+            <div>
+              <label class="form-label">Title</label>
+              <input
+                class="form-control"
+                type="text"
+                name="title"
+                placeholder="Short summary of the incident"
+                required
+                autofocus
+              >
+            </div>
+
+            <!-- Severity and category -->
+            <div class="row g-3">
+              <div class="col-md-4">
+                <label class="form-label">Severity</label>
+                <select class="form-select" name="severity" required>
+                  <option value="">Select...</option>
+                  <option>Low</option>
+                  <option>Medium</option>
+                  <option>High</option>
+                  <option>Critical</option>
+                </select>
+              </div>
+
+              <div class="col-md-8">
+                <label class="form-label">Category</label>
+                <input
+                  class="form-control"
+                  type="text"
+                  name="category"
+                  placeholder="e.g., Staffing, Equipment, Safety"
+                  required
+                >
+              </div>
+            </div>
+
+            <!-- Incident details -->
+            <div>
+              <label class="form-label">Details</label>
+              <textarea
+                class="form-control"
+                name="details"
+                rows="5"
+                placeholder="Describe what happened, impact, and any immediate actions taken"
+                required
+              ></textarea>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex gap-2">
+              <button class="btn btn-dark" type="submit">
+                Save
+              </button>
+              <a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">
+                Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

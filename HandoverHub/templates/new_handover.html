@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% set title = "New Handover • HandoverHub" %}
+
+{% block content %}
+  <!-- Centered handover form -->
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card shadow-soft">
+        <div class="card-body p-4">
+          <h1 class="h4 mb-1">Add a handover note</h1>
+          <div class="text-muted mb-4">
+            Keep the next shift in the loop.
+          </div>
+
+          <!-- Handover form -->
+          <form method="post" class="vstack gap-3">
+            <!-- Shift selection -->
+            <div>
+              <label class="form-label">Shift</label>
+              <select class="form-select" name="shift" required>
+                <option value="">Select...</option>
+                <option>Morning</option>
+                <option>Afternoon</option>
+                <option>Night</option>
+              </select>
+            </div>
+
+            <!-- Handover note -->
+            <div>
+              <label class="form-label">Note</label>
+              <textarea
+                class="form-control"
+                name="note"
+                rows="5"
+                placeholder="Key updates, unresolved issues, or follow-ups for the next shift"
+                required
+              ></textarea>
+            </div>
+
+            <!-- Actions -->
+            <div class="d-flex gap-2">
+              <button class="btn btn-dark" type="submit">
+                Save
+              </button>
+              <a class="btn btn-outline-secondary" href="{{ url_for('dashboard') }}">
+                Cancel
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}
